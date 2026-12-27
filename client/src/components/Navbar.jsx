@@ -14,6 +14,12 @@ export default function Navbar(){
   const navigate = useNavigate();
 
   const changeRole = async () => {
+    if (!user) {
+      setOpen(false);    
+      toast.error("Please login to list cars!")   // closes the mobile menu
+      setShowLogin(true);  // opens the login popup
+      return;               // stops the request
+    }
     try {
        const {data} = await axios.post("api/owner/change-role");
        if(data.success){
@@ -36,7 +42,7 @@ export default function Navbar(){
         ${location.pathname === "/" ? "bg-light" : "bg-white"}`}>
             <Link to="/">
                 <motion.img whileHover={{scale: 1.05}}
-                src={assets.logo} alt="logo" className="h-8" />
+                src={assets.logo} alt="logo" clssName="h-8" />
             </Link>
 
             <div className={`max-sm:fixed max-sm:h-screen max-sm:w-full max-sm:top-16

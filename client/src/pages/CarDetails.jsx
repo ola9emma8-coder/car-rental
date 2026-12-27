@@ -8,13 +8,18 @@ import toast from "react-hot-toast";
 export default function CarDetails(){
 
  const {id} = useParams();
- const {cars, axios, pickupDate, setPickupDate, returnDate, setReturnDate} = useAppContext();
+ const {cars, axios, pickupDate, setPickupDate, returnDate, user, setReturnDate, setShowLogin} = useAppContext();
  const navigate = useNavigate();
  const [car, setCar] = useState(null);
  const currency = import.meta.env.VITE_CURRENCY
 
  const handleSubmit = async (e) => {
      e.preventDefault();
+     if (!user) {
+       toast.error("Please log in to book this car");
+       setShowLogin(true);   // opens the login popup
+       return;               // stops the booking
+     }
      try {
      const {data} = await axios.post("/api/bookings/create", {
         car: id,

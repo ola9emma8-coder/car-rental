@@ -55,7 +55,7 @@ const Footer = () => {
       viewport={{ once: true, amount: 0.2 }}
       className="px-6 md:px-16 lg:px-24 xl:px-32 pt-10 text-sm text-gray-500"
     >
-      <div className="flex flex-row justify-between gap-6 md:gap-10">
+      <div className="flex flex-col lg:flex-row justify-between gap-10">
         {/* Brand + description + socials */}
         <motion.div variants={fadeUp} className="max-w-xs">
           {/* Replace with your own logo */}
@@ -102,7 +102,7 @@ const Footer = () => {
         </motion.div>
 
         {/* Link columns */}
-        <motion.div variants={container} className="grid grid-cols-3 gap-6 md:gap-16 lg:gap-24">
+        <motion.div variants={container} className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10 sm:gap-16 lg:gap-10 xl:gap-24">
           {columns.map((col) => (
             <motion.div key={col.title} variants={fadeUp}>
               <h3 className="text-sm font-medium text-gray-800">{col.title}</h3>
@@ -125,8 +125,8 @@ const Footer = () => {
       </div>
 
       {/* Bottom bar */}
-      <motion.div variants={fadeUp} className="flex flex-row items-center justify-between gap-3 py-6 mt-10 border-t border-gray-200 text-xs">
-        <p>© {new Date().getFullYear()} Brand. All rights reserved.</p>
+      <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-between gap-3 py-6 mt-10 border-t border-gray-200 text-xs">
+        <p>© {new Date().getFullYear()} CarRental. All rights reserved.</p>
         <div className="flex items-center gap-3">
           <a href="#" className="hover:text-gray-900 transition">Privacy</a>
           <span>|</span>
