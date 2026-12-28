@@ -11,10 +11,18 @@ export default function Login(){
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+     const passwordError =
+    state === "register" && password.length > 0 && password.length < 8
+        ? "Password must be at least 8 characters"
+        : "";
+
     const onSubmitHandler = async (event) => {
         try {
             event.preventDefault();
-            const {data} = await axios.post(`api/user/${state}`, {name, email, password})
+            const {data} = await axios.post(`api/user/${state}`, {name, email, password});
+            if(passwordError) {
+                return;
+            }
             if(data.success){
                 navigate("/")
                 setToken(data.token)
@@ -75,6 +83,11 @@ export default function Login(){
         <span onClick={() => setState("register")} className="text-primary cursor-pointer">click here</span>
     </p>
     )}
+  
+     {passwordError && (
+    <p className="text-red-400 text-center text-sm mt-2">{passwordError}</p>
+)}
+
 
     <button type="submit" 
     className="bg-primary hover:bg-blue-800 transition-all duration-300 ease-in-out
